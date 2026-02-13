@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sevgililer Günü - Rabia'ya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <!-- Stage 1: The Heart & The Cloud -->
+    <section id="stage1" class="stage stage-1 active" data-stage="1">
+      <div class="heart-container">
+        <button id="heart-btn" class="heart-btn" aria-label="Heart button">
+          <span class="heart">❤</span>
+        </button>
+      </div>
+      <canvas id="cloud-canvas" class="cloud-canvas"></canvas>
+      <div id="stage1-text" class="stage1-text hidden">
+        <p class="declaration">seni çok seviyorum Rabia'm, biricik sevgilim</p>
+        <button id="continue-btn" class="themed-btn hidden">buraya tıkla</button>
+      </div>
+    </section>
+
+    <!-- Stage 2: The Choice -->
+    <section id="stage2" class="stage stage-2" data-stage="2">
+      <h2 id="stage2-question" class="choice-question">Beni ne kadar çok seviyorsun?</h2>
+      <div class="heart-buttons">
+        <button class="heart-choice-btn disabled" data-choice="cok" aria-disabled="true">
+          <span class="heart-icon">❤</span>
+          <span>çok</span>
+        </button>
+        <button class="heart-choice-btn disabled" data-choice="daha-cok" aria-disabled="true">
+          <span class="heart-icon">❤</span>
+          <span>daha çok</span>
+        </button>
+        <button class="heart-choice-btn" data-choice="evren-kadar">
+          <span class="heart-icon">❤</span>
+          <span>evren kadar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 2b: Second Question -->
+    <section id="stage2b" class="stage stage-2" data-stage="2b">
+      <h2 id="stage2b-question" class="choice-question">birlikte sarmaş dolaş uyumayı ne kadar çok seviyorsunnn?</h2>
+      <div class="heart-buttons">
+        <button class="heart-choice-btn disabled" data-choice="cok" aria-disabled="true">
+          <span class="heart-icon">❤</span>
+          <span>çok</span>
+        </button>
+        <button class="heart-choice-btn disabled" data-choice="daha-cok" aria-disabled="true">
+          <span class="heart-icon">❤</span>
+          <span>daha çok</span>
+        </button>
+        <button class="heart-choice-btn" data-choice="evren-kadar-2">
+          <span class="heart-icon">❤</span>
+          <span>evren kadar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 3: The Universe -->
+    <section id="stage3" class="stage stage-3" data-stage="3">
+      <div id="falling-container" class="falling-container"></div>
+      <p id="universe-text" class="universe-text">Ben de seni evrenin tamamından daha çok seviyorum</p>
+      <p class="tap-hint">Devam etmek için ekrana dokun</p>
+    </section>
+
+    <!-- Stage 4: The Digital Letter & Music -->
+    <section id="stage4" class="stage stage-4" data-stage="4">
+      <div id="youtube-player" class="youtube-player"></div>
+      <article class="letter-container">
+        <h2 class="letter-title">Mektubum</h2>
+        <div id="letter-content" class="letter-content"></div>
+        <span id="typewriter-cursor" class="typewriter-cursor">|</span>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

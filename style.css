@@ -1,0 +1,422 @@
+/* ============================================
+   Valentine's Day App - CSS Variables & Styles
+   Mobile-first, responsive design
+   ============================================ */
+
+:root {
+  /* Color palette */
+  --bg-primary: rgb(251, 155, 143);
+  --heart-bordeaux: #800020;
+  --text-dark: #2d1f1f;
+  --cloud-white: rgba(255, 255, 255, 0.9);
+  --shadow-soft: rgba(0, 0, 0, 0.1);
+  
+  /* Typography */
+  --font-display: 'Dancing Script', cursive;
+  --font-body: 'Montserrat', sans-serif;
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s ease;
+  --transition-slow: 0.8s ease;
+  
+  /* Z-index layers */
+  --z-base: 1;
+  --z-canvas: 5;
+  --z-overlay: 10;
+  --z-modal: 20;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* App container */
+.app {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+/* ============================================
+   Stage Base Styles
+   ============================================ */
+
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+  z-index: var(--z-base);
+}
+
+.stage.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ============================================
+   Stage 1: The Heart & The Cloud
+   ============================================ */
+
+.stage-1 {
+  background-color: var(--bg-primary);
+}
+
+.heart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  transition: opacity var(--transition-slow);
+}
+
+.heart-container.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.heart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-md);
+  transition: transform var(--transition-normal);
+}
+
+.heart-btn:hover {
+  transform: scale(1.15);
+}
+
+.heart-btn .heart {
+  font-size: clamp(6rem, 22vw, 14rem);
+  color: var(--heart-bordeaux);
+  display: block;
+  text-shadow: 0 2px 10px var(--shadow-soft);
+}
+
+/* Cloud canvas - positioned above heart during animation */
+.cloud-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-canvas);
+}
+
+/* Stage 1 text reveal */
+.stage1-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: var(--z-overlay);
+}
+
+.stage1-text.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.stage1-text .declaration {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: var(--space-xl);
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.themed-btn {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--heart-bordeaux);
+  color: white;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--shadow-soft);
+  animation: fadeIn 1.2s ease-out 0.5s forwards;
+}
+
+.themed-btn.hidden {
+  opacity: 0;
+}
+
+.themed-btn:hover {
+  background: #6b0019;
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Stage 2: The Choice
+   ============================================ */
+
+.stage-2 {
+  background-color: var(--bg-primary);
+}
+
+.choice-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.heart-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 20rem;
+}
+
+.heart-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  background: white;
+  border: 2px solid var(--heart-bordeaux);
+  border-radius: 2rem;
+  color: var(--heart-bordeaux);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.heart-choice-btn .heart-icon {
+  font-size: 1.5rem;
+}
+
+.heart-choice-btn:not(.disabled):hover {
+  background: var(--heart-bordeaux);
+  color: white;
+  transform: scale(1.02);
+}
+
+.heart-choice-btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.heart-choice-btn.disabled:hover {
+  opacity: 0.5;
+}
+
+/* ============================================
+   Stage 3: The Universe
+   ============================================ */
+
+.stage-3 {
+  background: linear-gradient(180deg, #1a0a2e 0%, #2d1b4e 50%, #1a0a2e 100%);
+}
+
+.falling-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage-3 .tap-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: var(--z-overlay);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.falling-item {
+  position: absolute;
+  font-size: clamp(1rem, 2.5vw, 2rem);
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10%) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.universe-text {
+  position: relative;
+  z-index: var(--z-overlay);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  color: white;
+  text-align: center;
+  padding: var(--space-lg);
+  opacity: 0;
+  animation: easeInOutEntrance 2s ease-in-out forwards;
+}
+
+@keyframes easeInOutEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================
+   Stage 4: The Digital Letter & Music
+   ============================================ */
+
+.stage-4 {
+  background: linear-gradient(180deg, #fdf5f5 0%, #fce8e8 100%);
+  justify-content: flex-start;
+  padding-top: var(--space-xl);
+  overflow-y: auto;
+}
+
+.youtube-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.letter-container {
+  max-width: 40rem;
+  width: 100%;
+  background: white;
+  border-radius: 1rem;
+  padding: var(--space-xl);
+  box-shadow: 0 10px 40px var(--shadow-soft);
+}
+
+.letter-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--heart-bordeaux);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.letter-content {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  color: var(--heart-bordeaux);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ============================================
+   Responsive Breakpoints
+   ============================================ */
+
+@media (min-width: 36em) {
+  .heart-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+  
+  .heart-choice-btn {
+    flex: 1 1 10rem;
+  }
+}
+
+@media (min-width: 48em) {
+  html {
+    font-size: 18px;
+  }
+  
+  .letter-container {
+    padding: var(--space-xl) 3rem;
+  }
+}
